@@ -198,7 +198,7 @@ const DataAnak = () => {
   return (
     <div className="data-anak-container" data-aos="fade-in">
       <div className="hero-data-anak">
-        <h1>📊 Cek Data Anak</h1>
+        <h1>Cek Data Anak</h1>
         <p>
           Masukkan kode unik atau nama anak untuk melihat data dan grafik pertumbuhannya
           secara detail.
@@ -215,49 +215,49 @@ const DataAnak = () => {
             disabled={isLoading}
           />
           <button type="submit" disabled={isLoading}>
-            {isLoading ? "⏳ Mencari..." : "🔍 Cari Data"}
+            {isLoading ? "Mencari..." : "Cari Data"}
           </button>
         </form>
       </div>
 
       <div className="results-container">
         {isLoading && (
-          <p className="status-info">⏳ Mencari data, mohon tunggu...</p>
+          <p className="status-info">Mencari data, mohon tunggu...</p>
         )}
-        {error && <p className="status-error">❌ {error}</p>}
+        {error && <p className="status-error"> {error}</p>}
         {!isLoading && !error && !dataAnak && (
           <p className="status-info">
-            📝 Silakan masukkan nama anak dan klik "Cari Data" untuk
+            Silakan masukkan nama anak dan klik "Cari Data" untuk
             menampilkan informasi
           </p>
         )}
 
         {dataAnak && (
           <div className="data-display" data-aos="fade-up">
-            <h2>✅ Hasil Pencarian</h2>
+            <h2>Hasil Pencarian</h2>
             <table className="data-table">
               <tbody>
                 <tr className="kode-row">
-                  <td>🔑 Kode Balita</td>
+                  <td>Kode Balita</td>
                   <td>
                     <strong className="kode-highlight">{dataAnak.kodeBalita}</strong>
                   </td>
                 </tr>
                 <tr>
-                  <td>👤 Nama</td>
+                  <td>Nama</td>
                   <td>
                     <strong>{dataAnak.nama}</strong>
                   </td>
                 </tr>
                 <tr>
-                  <td>🚻 Jenis Kelamin</td>
+                  <td>Jenis Kelamin</td>
                   <td>
-                    {dataAnak.jenisKelamin === "Laki-laki" ? "👦" : "👧"}{" "}
+                    {dataAnak.jenisKelamin === "Laki-laki" ? " " : " "}{" "}
                     {dataAnak.jenisKelamin}
                   </td>
                 </tr>
                 <tr>
-                  <td>🎂 Tanggal Lahir</td>
+                  <td>Tanggal Lahir</td>
                   <td>
                     {new Date(dataAnak.tanggalLahir).toLocaleDateString(
                       "id-ID",
@@ -266,13 +266,13 @@ const DataAnak = () => {
                   </td>
                 </tr>
                 <tr>
-                  <td>⏰ Usia</td>
+                  <td>Usia</td>
                   <td>{calculateAge(dataAnak.tanggalLahir)} tahun</td>
                 </tr>
                 {dataAnak.riwayat && dataAnak.riwayat.length > 0 && (
                   <>
                     <tr>
-                      <td>⚖️ Berat Badan Terakhir</td>
+                      <td>Berat Badan Terakhir</td>
                       <td>
                         <strong>
                           {dataAnak.riwayat.slice(-1)[0].berat} kg
@@ -280,7 +280,7 @@ const DataAnak = () => {
                       </td>
                     </tr>
                     <tr>
-                      <td>📏 Tinggi Badan Terakhir</td>
+                      <td>Tinggi Badan Terakhir</td>
                       <td>
                         <strong>
                           {dataAnak.riwayat.slice(-1)[0].tinggi} cm
@@ -290,7 +290,7 @@ const DataAnak = () => {
                   </>
                 )}
                 <tr>
-                  <td>📊 Status Gizi</td>
+                  <td>Status Gizi</td>
                   <td>
                     <strong>{dataAnak.statusGizi || "Normal"}</strong>
                   </td>
@@ -300,7 +300,7 @@ const DataAnak = () => {
 
             {dataAnak.riwayat && dataAnak.riwayat.length > 0 && (
               <div className="riwayat-pengukuran-section">
-                <h3>📋 Riwayat Pengukuran</h3>
+                <h3>Riwayat Pengukuran</h3>
                 <div className="table-wrapper">
                   <table className="riwayat-table">
                     <thead>
@@ -336,7 +336,7 @@ const DataAnak = () => {
 
             {dataAnak.riwayat && dataAnak.riwayat.length > 0 ? (
               <div className="grafik-container">
-                <h3>📈 Grafik Pertumbuhan</h3>
+                <h3>Grafik Pertumbuhan</h3>
                 <div className="chart-wrapper">
                   <Line options={chartOptions} data={chartData} />
                 </div>
@@ -344,7 +344,7 @@ const DataAnak = () => {
             ) : (
               <div className="grafik-container">
                 <p className="status-info">
-                  📝 Belum ada data pemeriksaan untuk ditampilkan dalam grafik.
+                  Belum ada data pemeriksaan untuk ditampilkan dalam grafik.
                 </p>
               </div>
             )}
