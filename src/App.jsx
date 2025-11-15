@@ -95,6 +95,7 @@ function App() {
             <Route index element={<Dashboard />} />
             <Route path="kelola-kegiatan" element={<KelolaKegiatan />} />
             <Route path="form-kegiatan" element={<FormKegiatan />} />
+            <Route path="form-kegiatan/:id" element={<FormKegiatan />} />
             <Route path="kelola-data-balita" element={<KelolaDataBalita />} />
             <Route path="balita/tambah" element={<FormBalita />} />
             <Route path="balita/edit/:id" element={<FormBalita />} />

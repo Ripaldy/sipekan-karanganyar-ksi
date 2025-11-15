@@ -315,17 +315,17 @@ const DataAnak = () => {
                     <tbody>
                       {dataAnak.riwayat.map((item, index) => (
                         <tr key={index}>
-                          <td>{item.pengukuranKe}</td>
-                          <td>
+                          <td data-label="Pengukuran Ke-">{item.pengukuranKe}</td>
+                          <td data-label="Tanggal">
                             {new Date(item.tanggal).toLocaleDateString("id-ID", {
                               day: "2-digit",
                               month: "2-digit",
                               year: "numeric",
                             })}
                           </td>
-                          <td>{item.berat}</td>
-                          <td>{item.tinggi}</td>
-                          <td>{item.lila || '-'}</td>
+                          <td data-label="Berat Badan">{item.berat} kg</td>
+                          <td data-label="Tinggi Badan">{item.tinggi} cm</td>
+                          <td data-label="LILA">{item.lila ? `${item.lila} cm` : '-'}</td>
                         </tr>
                       ))}
                     </tbody>

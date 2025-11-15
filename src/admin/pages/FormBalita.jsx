@@ -37,11 +37,11 @@ const validateField = (name, value) => {
     case "namaIbu":
       return value.length < 3 ? "Nama ibu minimal 3 karakter" : "";
     case "beratLahir":
-      return value < 0.5 || value > 10 ? "Berat lahir harus antara 0.5-10 kg" : "";
+      return ""; // No validation constraint
     case "tinggiLahir":
-      return value < 30 || value > 70 ? "Tinggi lahir harus antara 30-70 cm" : "";
+      return ""; // No validation constraint
     case "lilaLahir":
-      return value < 10 || value > 20 ? "LILA harus antara 10-20 cm" : "";
+      return ""; // No validation constraint
     case "tanggalLahir":
       return value === "" ? "Tanggal lahir wajib diisi" : "";
     case "desa":
@@ -379,7 +379,7 @@ const FormBalita = () => {
 
             <div className="form-group-page">
               <label>
-                Berat Lahir (kg) <span className="required-mark">*</span>
+                Berat (kg) <span className="required-mark">*</span>
               </label>
               <input
                 type="number"
@@ -402,7 +402,7 @@ const FormBalita = () => {
 
             <div className="form-group-page">
               <label>
-                Tinggi Lahir (cm) <span className="required-mark">*</span>
+                Tinggi (cm) <span className="required-mark">*</span>
               </label>
               <input
                 type="number"
